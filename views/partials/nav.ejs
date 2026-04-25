@@ -1,0 +1,63 @@
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+  <div class="container">
+    <!-- Logo + Home -->
+    <a class="navbar-brand fw-bold fs-4" href="/"> Blogify</a>
+    <a class="nav-link text-white ms-3 <%= (activePage==='home'?'active fw-semibold':'') %>" href="/">Home</a>
+
+    <!-- Mobile toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarScroll"
+      aria-controls="navbarScroll"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navbarScroll">
+      <ul class="navbar-nav mx-auto my-2 my-lg-0 navbar-nav-scroll gap-3" style="--bs-scroll-height: 100px;">
+        <% if (locals.user) { %>
+          <li class="nav-item">
+            <a class="nav-link <%= (activePage==='add'?'active fw-semibold':'') %>" href="/blog/add-new">➕ Add Blog</a>
+          </li>
+        <% } %>
+      </ul>
+
+      <!-- Right side -->
+      <ul class="navbar-nav ms-auto d-flex align-items-center gap-3">
+        <% if (!locals.user) { %>
+          <!-- Guest view -->
+          <li class="nav-item">
+            <a class="btn btn-outline-light btn-sm px-3" href="/signup">Create Account</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary btn-sm px-3" href="/signin">Sign In</a>
+          </li>
+        <% } else { %>
+          <!-- Logged in view -->
+          <li class="nav-item d-flex align-items-center">
+            <img src="<%= locals.user.profileImageUrl || '/images/user.jpg' %>" 
+                 alt="profile" 
+                 class="rounded-circle me-2 border border-light"
+                 width="32" height="32">
+            <span class="text-white fw-semibold me-3"><%= locals.user.fullname %></span>
+            <a class="btn btn-sm btn-danger px-3" href="/logout">Logout</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Flash error -->
+<% if (locals.error) { %>
+<div class="container mt-3">
+  <div class="alert alert-danger text-center shadow-sm" role="alert">
+    <%= locals.error %>
+  </div>
+</div>
+<% } %>

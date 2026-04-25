@@ -1,0 +1,129 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("partials/head") %>
+  <title>Sign Up | Blogify</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.95); /* White tone */
+      border-radius: 1.5rem;
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      color: #333; /* Dark text */
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .signup-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+    }
+
+    .signup-container h2 {
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #343a40;
+    }
+
+    .form-control {
+      background: #fff; /* White inputs */
+      border: 1px solid #ced4da;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #343a40;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .form-control::placeholder {
+      color: #6c757d;
+    }
+
+    .form-control:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(102, 126, 234,0.3);
+      border-color: #667eea;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      border: none;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #764ba2, #667eea);
+      transform: translateY(-2px);
+    }
+
+    .signup-text {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #343a40;
+    }
+
+    .signup-text a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      background: #f8d7da;
+      border: none;
+      color: #721c24;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Join Blogify  </h2>
+
+    <% if (locals.error) { %>
+      <div class="alert"><%= locals.error %></div>
+    <% } %>
+
+    <form action="/signup" method="POST">
+      <input type="text" name="fullname" class="form-control" placeholder="Full Name" required>
+      <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+      <input type="password" name="password" class="form-control" placeholder="Password" required>
+      <input type="password" name="confirmPassword" class="form-control" placeholder="Confirm Password" required>
+      <button type="submit" class="btn-primary">Sign Up</button>
+    </form>
+
+    <p class="signup-text">Already have an account? <a href="/signin">Sign In</a></p>
+  </div>
+
+</body>
+</html>

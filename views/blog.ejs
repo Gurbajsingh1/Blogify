@@ -1,0 +1,238 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include("partials/head") %>
+  <title><%= blog.title %></title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /*   Global Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f1f2e, #2e2c3e);
+      color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Navbar Adjustments   */
+    nav.navbar {
+      padding: 0.4rem 1.5rem;
+      min-height: 50px;
+    }
+    nav.navbar .navbar-brand {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    nav.navbar .nav-link {
+      font-size: 0.95rem;
+      padding: 0.25rem 0.75rem;
+    }
+    nav.navbar .btn-sm {
+      padding: 0.25rem 0.8rem;
+      font-size: 0.85rem;
+    }
+    nav.navbar img.rounded-circle {
+      width: 32px;
+      height: 32px;
+      margin-right: 0.5rem;
+    }
+    .navbar-nav.ms-auto {
+      gap: 0.7rem;
+    }
+
+    /*  Blog Title  */
+    .blog-title {
+      font-family: 'Merriweather', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /*   Blog Cover   */
+    .blog-cover {
+      display: block;
+      margin: auto;
+      max-width: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(255, 204, 51, 0.25); /* subtle golden shadow */
+      transition: transform 0.3s ease-in-out;
+    }
+    .blog-cover:hover {
+      transform: scale(1.02);
+    }
+
+    /* ===== Blog Body ===== */
+    .blog-body {
+      font-family: 'Merriweather', serif;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+      padding: 1.8rem;
+      margin-top: 1.5rem;
+      border-left: 5px solid #ffcc33;
+      box-shadow: inset 0 0 15px rgba(255, 204, 51, 0.1);
+      color: #f4f4f4;
+    }
+    .blog-body p {
+      margin-bottom: 1rem;
+    }
+    .blog-body pre {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      color: #ffe066;
+    }
+
+    /* ===== Author Section ===== */
+    .author-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .author-box img {
+      border-radius: 50%;
+      border: 2px solid #ffcc33;
+    }
+    .author-box span {
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== Comments Section ===== */
+    .comment-box {
+      margin-top: 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      border-radius: 1rem;
+    }
+    .comment-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .comment-form {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+    .comment-form input {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 0.6rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      outline: none;
+    }
+    .comment-form button {
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.6rem;
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .comment-form button:hover {
+      transform: translateY(-2px);
+    }
+
+    .comment-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 0.9rem;
+      border-radius: 0.6rem;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .comment-card img {
+      border-radius: 50%;
+      width: 50px;
+      border: 2px solid #ffcc33;
+    }
+    .comment-card strong {
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .comment-card pre {
+      margin: 0.2rem 0 0 0;
+      font-family: inherit;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+ 
+
+  <div class="container">
+    <!-- Blog Content -->
+    <h1 class="blog-title"><%= blog.title %></h1>
+    <img class="blog-cover" src="<%= blog.coverImageURL %>" />
+
+    <pre class="blog-body"><%= blog.body %></pre>
+
+    <!-- Author Section -->
+    <div class="author-box">
+      <img src="<%= blog.createdBy.profileImageUrl %>" width="60px" />
+      <span><%= blog.createdBy.fullname %></span>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="comment-box">
+      <h3>💬 Comments (<%= comments.length %>)</h3>
+
+      <% if (locals.user) { %>
+      <form class="comment-form" action="/blog/comment/<%= blog._id %>" method="post">
+        <input type="text" name="content" placeholder="Enter your comment..." />
+        <button type="submit">Add</button>
+      </form>
+      <% } %>
+
+      <div>
+        <% comments.forEach(comment => { %>
+        <div class="comment-card">
+          <img src="<%= comment.createdBy.profileImageUrl %>" />
+          <div>
+            <strong><%= comment.createdBy.fullname %></strong>
+            <pre><%= comment.content %></pre>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+
+  <%- include("partials/script") %>
+</body>
+</html>
